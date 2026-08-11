@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayana Soliz | Diseño Visual, Arte Publicitario & Documentos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f3ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        },
+                        accent: {
+                            500: '#ec4899',
+                            600: '#db2777',
+                        },
+                        wa: {
+                            DEFAULT: '#25D366',
+                            hover: '#128C7E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.85; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s infinite ease-in-out;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    DS
+                </div>
+                <span class="font-extrabold text-xl tracking-tight text-slate-900">
+                    Dayana<span class="text-brand-600">Soliz</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-600">
+                <a href="#servicios" class="hover:text-brand-600 transition-colors">Servicios & Precios</a>
+                <a href="#cotizador" class="hover:text-brand-600 transition-colors">Cotizador de Documentos</a>
+                <a href="#portafolio" class="hover:text-brand-600 transition-colors">Portafolio</a>
+                <a href="#testimonios" class="hover:text-brand-600 transition-colors">Testimonios</a>
+                <a href="#proceso" class="hover:text-brand-600 transition-colors">Cómo Trabajo</a>
+            </nav>
+
+            <div class="hidden sm:flex items-center">
+                <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20tus%20servicios%20de%20dise%C3%B1o." 
+                   target="_blank" 
+                   class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-full font-bold text-sm shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Contactar Ahora</span>
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 font-medium">
+            <a href="#servicios" class="mobile-link block py-2 text-slate-700 hover:text-brand-600">Servicios & Precios</a>
+            <a href="#cotizador" class="mobile-link block py-2 text-slate-700 hover:text-brand-600">Cotizador de Documentos</a>
+            <a href="#portafolio" class="mobile-link block py-2 text-slate-700 hover:text-brand-600">Portafolio</a>
+            <a href="#testimonios" class="mobile-link block py-2 text-slate-700 hover:text-brand-600">Testimonios</a>
+            <a href="#proceso" class="mobile-link block py-2 text-slate-700 hover:text-brand-600">Cómo Trabajo</a>
+            <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20tus%20servicios%20de%20dise%C3%B1o." 
+               target="_blank" 
+               class="block text-center bg-brand-600 text-white py-3 rounded-xl font-bold">
+               <i class="fa-brands fa-whatsapp mr-2"></i>Escribir por WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-indigo-50/60 via-slate-50 to-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-bold text-brand-600">
+                        <span class="w-2.5 h-2.5 rounded-full bg-wa animate-ping"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-wa -ml-4"></span>
+                        <span>Disponible para nuevos proyectos | 100% Online</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Diseño Visual & Arte que <span class="gradient-text">Vende e Impacta</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Soy <strong class="text-slate-900 font-semibold">Dayana Soliz</strong>. Creo imágenes publicitarias estratégicas, piezas promocionales y documentos ejecutivos listos para cautivar a tus clientes.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20quiero%20cotizar%20un%20proyecto%20de%20dise%C3%B1o%20visual." 
+                           target="_blank"
+                           class="w-full sm:w-auto bg-wa hover:bg-wa-hover text-white px-8 py-4 rounded-full font-extrabold text-base shadow-xl shadow-wa/20 transition-all hover:scale-[1.02] flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Solicitar Cotización Directa</span>
+                        </a>
+
+                        <a href="#servicios" 
+                           class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-8 py-4 rounded-full font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <span>Ver Servicios & Precios</span>
+                            <i class="fa-solid fa-arrow-down text-sm text-slate-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <div class="text-2xl font-extrabold text-slate-900">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium">Digital & Rápido</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-slate-900">HD</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium">Formatos de Calidad</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-brand-600">1 a 1</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium">Atención Personalizada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Profile Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Decorative Blob -->
+                        <div class="absolute -top-6 -left-6 w-72 h-72 gradient-bg rounded-full filter blur-3xl opacity-20 animate-pulse-soft"></div>
+                        
+                        <div class="glass-card rounded-3xl p-8 shadow-2xl relative z-10 border border-white/60">
+                            <div class="text-center">
+                                <div class="w-28 h-28 mx-auto rounded-full gradient-bg p-1 shadow-xl mb-4 relative">
+                                    <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-white text-4xl font-black">
+                                        DS
+                                    </div>
+                                    <span class="absolute bottom-1 right-1 w-6 h-6 bg-wa border-4 border-white rounded-full"></span>
+                                </div>
+
+                                <h3 class="text-2xl font-bold text-slate-900">Dayana Soliz</h3>
+                                <p class="text-brand-600 font-semibold text-sm mb-4">Diseñadora & Creadora Visual</p>
+                                
+                                <p class="text-slate-600 text-sm mb-6 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    "Especializada en transformar conceptos complejos en piezas gráficas limpias, modernas y orientadas al logro de objetivos comerciales."
+                                </p>
+
+                                <div class="flex flex-wrap justify-center gap-2">
+                                    <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1.5 rounded-lg">🎨 Arte Publicitario</span>
+                                    <span class="bg-pink-50 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-lg">📊 Presentaciones PDF</span>
+                                    <span class="bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-lg">⚡ Entrega Agil</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section class="py-16 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">¿Por qué trabajar conmigo?</h2>
+                <p class="text-slate-600 mt-2">Soluciones visuales pensadas para emprendedores, profesionales y marcas que necesitan destacar.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 text-brand-600 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Enfoque Comercial</h3>
+                    <p class="text-slate-600 text-sm">Cada arte está diseñado para captar la atención de tu audiencia y transmitir claridad en el mensaje.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 text-accent-600 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-clock font-bold"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Entregas PUNTUALES</h3>
+                    <p class="text-slate-600 text-sm">Respeto los tiempos acordados para que tus campañas o reuniones se ejecuten sin demoras.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-file-export"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Formatos Listos</h3>
+                    <p class="text-slate-600 text-sm">Entrega de archivos en alta resolución optimizados para redes sociales, impresiones o envío digital.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Trato Directo</h3>
+                    <p class="text-slate-600 text-sm">Comunicación constante por WhatsApp para ajustar detalles y asegurar que el resultado sea de tu agrado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing Section -->
+    <section id="servicios" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 font-extrabold text-xs uppercase tracking-wider bg-indigo-100 px-3 py-1 rounded-full">Catálogo de Servicios</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Tarifas Claras y Transparentes</h2>
+                <p class="text-slate-600 text-base mt-3">Selecciona la opción que mejor se adapte a las necesidades de tu negocio.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Service 1: Individual -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between relative">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-6">
+                            🎨
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Imagen Publicitaria Unitaria</h3>
+                        <p class="text-slate-600 text-sm mb-6">Diseño personalizado de 1 arte publicitario o imagen creativa para promociones específicas.</p>
+                        
+                        <div class="mb-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-extrabold text-slate-900">80 Bs</span>
+                                <span class="text-slate-500 font-semibold text-sm">/ por unidad</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>1 Imagen publicitaria en HD</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>Formato para Feed o Historia</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>1 Ronda de ajustes sin costo</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>Entrega rápida digital</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20quiero%20solicitar%201%20imagen%20publicitaria%20unitaria%20(80%20Bs)." 
+                       target="_blank"
+                       class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-3.5 px-6 rounded-xl text-center transition-colors block">
+                        Pedir Arte Unico
+                    </a>
+                </div>
+
+                <!-- Service 2: Paquete Promocional (FEATURED) -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-brand-500 shadow-2xl transition-all flex flex-col justify-between relative transform lg:-translate-y-2">
+                    <div class="absolute -top-4 right-8 bg-gradient-to-r from-brand-600 to-accent-500 text-white font-extrabold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+                        🔥 Paquete Ahorro Popular
+                    </div>
+
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-brand-600 flex items-center justify-center text-2xl mb-6">
+                            ✨
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Paquete Promocional (3+ Imágenes)</h3>
+                        <p class="text-slate-600 text-sm mb-6">Ideal para campañas completas, ofertas del mes o renovar la imagen de tus redes sociales.</p>
+                        
+                        <div class="mb-6 p-4 bg-indigo-50/60 rounded-2xl border border-indigo-100">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-extrabold text-brand-600">150 Bs</span>
+                                <span class="text-slate-500 font-semibold text-sm">/ lote de 3 imágenes</span>
+                            </div>
+                            <div class="text-xs text-emerald-600 font-bold mt-1">¡Ahorras 90 Bs en comparación a unitario!</div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-600"></i>
+                                <span class="font-semibold text-slate-800">3 Imágenes Publicitarias personalizadas</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-600"></i>
+                                <span>Coherencia gráfica de marca</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-600"></i>
+                                <span>Formatos optimizados para Instagram/FB/WA</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-600"></i>
+                                <span>Revisiones incluidas</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20estoy%20interesado%20en%20el%20Paquete%20Promocional%20de%203%20im%C3%A1genes%20x%20150%20Bs." 
+                       target="_blank"
+                       class="w-full gradient-bg hover:opacity-95 text-white font-extrabold py-4 px-6 rounded-xl text-center shadow-lg shadow-brand-500/30 transition-all block">
+                        Aprovechar Paquete de 150 Bs
+                    </a>
+                </div>
+
+                <!-- Service 3: Documentos & Presentaciones -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between relative">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-6">
+                            📊
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Documentos & Presentaciones</h3>
+                        <p class="text-slate-600 text-sm mb-6">Diseño y estructuración visual de diapositivas, catálogos en PDF, dossiers corporativos e informes.</p>
+                        
+                        <div class="mb-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-3xl font-extrabold text-slate-900">A Cotizar</span>
+                                <span class="text-slate-500 font-semibold text-sm">/ según volumen</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>Presentaciones de diapositivas impactantes</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>Catálogos interactivas en PDF</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>Formato ejecutivo profesional</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-500"></i>
+                                <span>Diseño limpio y legible</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#cotizador" 
+                       class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-6 rounded-xl text-center transition-colors block">
+                        Calcular Presupuesto
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Document Quote Estimator -->
+    <section id="cotizador" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-brand-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 bg-white/10 text-brand-100 px-3 py-1 rounded-full text-xs font-bold mb-4">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Cotizador Interactivo de Documentos</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Calcula un estimado para tus Presentaciones o PDF</h2>
+                    <p class="text-slate-300 text-sm mb-8">Selecciona el tipo de documento y cantidad para obtener una estimación inmediata.</p>
+
+                    <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Tipo de Documento</label>
+                            <select id="calcDocType" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500">
+                                <option value="diapositivas">Diapositivas / Presentación (PowerPoint/PDF)</option>
+                                <option value="catalogo">Catálogo de Productos en PDF</option>
+                                <option value="informe">Informe Corporativo / Dossier</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-2">
+                                Número de <span id="unitLabel">Páginas / Diapositivas</span>: <strong id="calcPagesVal" class="text-brand-400 font-bold text-lg">10</strong>
+                            </label>
+                            <input type="range" id="calcPages" min="3" max="50" value="10" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-500 mt-3">
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10">
+                        <div>
+                            <div class="text-xs text-slate-300 font-medium">Estimado aproximado:</div>
+                            <div class="text-3xl font-extrabold text-emerald-400" id="calculatedTotal">150 - 200 Bs</div>
+                            <div class="text-xs text-slate-400 mt-1">*El costo exacto se confirma al revisar el contenido base.</div>
+                        </div>
+
+                        <button id="sendCalcToWA" class="w-full sm:w-auto bg-wa hover:bg-wa-hover text-white font-extrabold px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-wa/20">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Enviar Cotización a WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portafolio" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-600 font-extrabold text-xs uppercase tracking-wider bg-indigo-100 px-3 py-1 rounded-full">Muestras de Trabajo</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Muestras de Estilo & Formatos</h2>
+                </div>
+
+                <!-- Filter buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button class="portfolio-filter active px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white transition-all" data-filter="all">Todos</button>
+                    <button class="portfolio-filter px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 transition-all" data-filter="publicidad">Publicidad</button>
+                    <button class="portfolio-filter px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 transition-all" data-filter="presentacion">Presentaciones</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid md:grid-cols-3 gap-6" id="portfolioGrid">
+                
+                <!-- Item 1 -->
+                <div class="portfolio-item publicidad bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 gradient-bg flex items-center justify-center text-white relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                        <div class="text-center p-6 relative z-10">
+                            <i class="fa-solid fa-bag-shopping text-4xl mb-2 opacity-90"></i>
+                            <h4 class="font-extrabold text-lg">Anuncio Promocional Oferta</h4>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-brand-600 uppercase">Imagen Publicitaria</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Arte de Alto Impacto para Redes</h3>
+                        <p class="text-slate-500 text-xs mt-1">Llamado a la acción claro con resaltado de producto.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item presentacion bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 bg-slate-900 flex items-center justify-center text-white relative overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-600/20 group-hover:bg-brand-600/30 transition-colors"></div>
+                        <div class="text-center p-6 relative z-10">
+                            <i class="fa-solid fa-file-pdf text-4xl mb-2 text-pink-400"></i>
+                            <h4 class="font-extrabold text-lg">Presentación Ejecutiva</h4>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-pink-600 uppercase">Documento / PDF</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Dossier y Diapositivas de Negocio</h3>
+                        <p class="text-slate-500 text-xs mt-1">Diseño corporativo en tipografía legible e íconos.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item publicidad bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="h-48 bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-white relative overflow-hidden">
+                        <div class="text-center p-6 relative z-10">
+                            <i class="fa-solid fa-store text-4xl mb-2 opacity-90"></i>
+                            <h4 class="font-extrabold text-lg">Banner de Lanzamiento</h4>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-emerald-600 uppercase">Imagen Publicitaria</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Campaña para WhatsApp & Instagram</h3>
+                        <p class="text-slate-500 text-xs mt-1">Especial para estados y publicaciones rápidas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof & Testimonials -->
+    <section id="testimonios" class="py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-600 font-extrabold text-xs uppercase tracking-wider bg-indigo-100 px-3 py-1 rounded-full">Prueba Social</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Lo que dicen mis clientes</h2>
+                <p class="text-slate-600 text-sm mt-2">Experiencias reales de clientes que potenciaron sus marcas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 relative">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm italic mb-6">
+                        "El paquete de 3 imágenes me ayudó a relanzar la promoción de mi tienda por WhatsApp. La atención de Dayana fue super ágil y entendió de inmediato lo que necesitaba."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm">
+                            MC
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Mariana Colque</h4>
+                            <p class="text-xs text-slate-500">Emprendedora de Moda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 relative">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm italic mb-6">
+                        "Le encargué la diagramación de una presentación ejecutiva para una reunión importante y el resultado fue impecable. Muy recomendada."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-sm">
+                            CV
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Carlos Vargas</h4>
+                            <p class="text-xs text-slate-500">Consultor Independiente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 relative">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm italic mb-6">
+                        "Respuesta rápida y muy buena disposición para hacer los cambios. Los diseños quedaron nítidos y modernos."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                            AR
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Andrea Ramos</h4>
+                            <p class="text-xs text-slate-500">Gestora de Proyectos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works Process -->
+    <section id="proceso" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-400 font-extrabold text-xs uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">Flujo Sencillo</span>
+                <h2 class="text-3xl font-extrabold text-white mt-3">Paso a paso para trabajar juntos</h2>
+                <p class="text-slate-400 text-sm mt-2">Sin burocracia ni procesos complicados.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 mb-4">01</div>
+                    <h3 class="font-bold text-lg mb-2">Contacto Inicial</h3>
+                    <p class="text-slate-400 text-sm">Escríbeme por WhatsApp comentándome la idea o necesidad de tu negocio.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 mb-4">02</div>
+                    <h3 class="font-bold text-lg mb-2">Definición de Contenido</h3>
+                    <p class="text-slate-400 text-sm">Me compartes los textos, logo, fotos o colores que deseas incluir en los artes o documentos.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 mb-4">03</div>
+                    <h3 class="font-bold text-lg mb-2">Diseño y Muestra</h3>
+                    <p class="text-slate-400 text-sm">Manejo la propuesta gráfica y te envío la muestra para revisar y ajustar si es necesario.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10 relative">
+                    <div class="text-4xl font-extrabold text-brand-500 mb-4">04</div>
+                    <h3 class="font-bold text-lg mb-2">Entrega Final HD</h3>
+                    <p class="text-slate-400 text-sm">Recibes tus archivos finales en máxima resolución listos para usar en tus canales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="py-20 bg-gradient-to-r from-brand-600 to-indigo-800 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">¿Listo para renovar la imagen de tu negocio?</h2>
+            <p class="text-indigo-100 text-lg max-w-2xl mx-auto mb-8">Escríbeme ahora mismo y comencemos a diseñar tus imágenes publicitarias o presentaciones.</p>
+            
+            <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20estoy%20listo%20para%20empezar%20un%20proyecto%20de%20dise%C3%B1o." 
+               target="_blank"
+               class="inline-flex items-center gap-3 bg-wa hover:bg-wa-hover text-white font-extrabold text-lg px-8 py-4 rounded-full shadow-2xl transition-all hover:scale-105">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>Chatear Directamente por WhatsApp</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:flex sm:justify-between sm:items-center space-y-4 sm:space-y-0">
+            <div>
+                <span class="font-bold text-white text-base">Dayana Soliz</span> - Diseño Visual & Documentos
+            </div>
+            <div class="text-xs text-slate-500">
+                &copy; <span id="currentYear"></span> Dayana Soliz. Todos los derechos reservados.
+            </div>
+            <div class="flex justify-center gap-4 text-lg">
+                <a href="https://wa.me/59163477449" target="_blank" class="hover:text-wa transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Dynamic Badge Button -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+        <!-- Online Badge Floating Tooltip -->
+        <div class="bg-white text-slate-900 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-2xl border border-slate-200/80 flex items-center gap-2 animate-bounce">
+            <span class="w-2.5 h-2.5 rounded-full bg-wa"></span>
+            <span>¡Hola! Estoy online</span>
+        </div>
+
+        <!-- Main WA Floating Button -->
+        <a href="https://wa.me/59163477449?text=Hola%20Dayana,%20vi%20tu%20sitio%20web%20y%20me%20gustar%C3%ADa%20hacerte%20una%20consulta." 
+           target="_blank" 
+           aria-label="Contacto por WhatsApp"
+           class="w-16 h-16 bg-wa hover:bg-wa-hover text-white rounded-full flex items-center justify-center text-3xl shadow-2xl transition-all hover:scale-110 shadow-wa/30">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- JavaScript Section -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Document Calculator Logic
+            const calcDocType = document.getElementById('calcDocType');
+            const calcPages = document.getElementById('calcPages');
+            const calcPagesVal = document.getElementById('calcPagesVal');
+            const calculatedTotal = document.getElementById('calculatedTotal');
+            const sendCalcToWA = document.getElementById('sendCalcToWA');
+
+            function updateCalculator() {
+                const pages = parseInt(calcPages.value);
+                calcPagesVal.textContent = pages;
+                
+                let basePricePerPage = 15; // default Bs
+                const type = calcDocType.value;
+
+                if (type === 'diapositivas') {
+                    basePricePerPage = 12;
+                } else if (type === 'catalogo') {
+                    basePricePerPage = 18;
+                } else if (type === 'informe') {
+                    basePricePerPage = 15;
+                }
+
+                const minPrice = Math.round(pages * basePricePerPage * 0.9);
+                const maxPrice = Math.round(pages * basePricePerPage * 1.1);
+
+                calculatedTotal.textContent = `${minPrice} - ${maxPrice} Bs`;
+            }
+
+            calcDocType.addEventListener('change', updateCalculator);
+            calcPages.addEventListener('input', updateCalculator);
+            updateCalculator();
+
+            sendCalcToWA.addEventListener('click', () => {
+                const typeText = calcDocType.options[calcDocType.selectedIndex].text;
+                const pages = calcPages.value;
+                const estimate = calculatedTotal.textContent;
+
+                const msg = `Hola Dayana, estuve calculando un estimado en tu sitio web:\n\n- *Tipo:* ${typeText}\n- *Páginas/Diapositivas:* ${pages}\n- *Estimado:* ${estimate}\n\nMe gustaría confirmar la cotización exacta.`;
+                
+                const url = `https://wa.me/59163477449?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank');
+            });
+
+            // Portfolio Filter Logic
+            const filterBtns = document.querySelectorAll('.portfolio-filter');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-brand-600', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-600');
+                    });
+
+                    btn.classList.add('active', 'bg-brand-600', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-600');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.classList.contains(filter)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
